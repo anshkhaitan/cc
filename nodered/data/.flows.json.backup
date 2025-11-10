@@ -1,0 +1,141 @@
+[
+    {
+        "id": "c94ef6c1f313188c",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "5e3c31eddff46d0f",
+        "type": "tab",
+        "label": "Flow 3",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "743f83a7848003a1",
+        "type": "tab",
+        "label": "Flow 4",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "bf2e064d1782c546",
+        "type": "http in",
+        "z": "c94ef6c1f313188c",
+        "name": "",
+        "url": "/hello",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 280,
+        "y": 200,
+        "wires": [
+            [
+                "b906f6e7839228d5"
+            ]
+        ]
+    },
+    {
+        "id": "b906f6e7839228d5",
+        "type": "http response",
+        "z": "c94ef6c1f313188c",
+        "name": "",
+        "statusCode": "200",
+        "headers": {
+            "status": "success"
+        },
+        "x": 490,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "220af372e3b67f38",
+        "type": "http in",
+        "z": "5e3c31eddff46d0f",
+        "name": "Registration",
+        "url": "/register",
+        "method": "post",
+        "upload": true,
+        "swaggerDoc": "",
+        "x": 290,
+        "y": 120,
+        "wires": [
+            [
+                "9315e9ed3a326009"
+            ]
+        ]
+    },
+    {
+        "id": "9315e9ed3a326009",
+        "type": "json",
+        "z": "5e3c31eddff46d0f",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 540,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cf8f9812e1ebb1c5",
+        "type": "http request",
+        "z": "743f83a7848003a1",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "http://registration:3001/",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 310,
+        "y": 160,
+        "wires": [
+            [
+                "f3aa85cfa57c0f99"
+            ]
+        ]
+    },
+    {
+        "id": "0ea0be016d2b51ca",
+        "type": "http in",
+        "z": "743f83a7848003a1",
+        "name": "",
+        "url": "/register",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 250,
+        "y": 60,
+        "wires": [
+            [
+                "cf8f9812e1ebb1c5"
+            ]
+        ]
+    },
+    {
+        "id": "f3aa85cfa57c0f99",
+        "type": "http response",
+        "z": "743f83a7848003a1",
+        "name": "",
+        "statusCode": "200",
+        "headers": {
+            "status": "Ansh"
+        },
+        "x": 580,
+        "y": 180,
+        "wires": []
+    }
+]

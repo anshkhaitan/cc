@@ -1,0 +1,181 @@
+flows:
+  - id: "f6f2187d.f17ca8"
+    type: "tab"
+    label: "CC Project"
+    disabled: false
+    info: ""
+
+  - id: "c438ebb12990c524"
+    type: "http response"
+    z: "f6f2187d.f17ca8"
+    name: ""
+    statusCode: "200"
+    headers:
+      status: "regsiter-ok"
+    x: 760
+    y: 340
+    wires: []
+
+  - id: "5bf94fb69bcd8d21"
+    type: "http request"
+    z: "f6f2187d.f17ca8"
+    name: ""
+    method: "GET"
+    ret: "txt"
+    paytoqs: "ignore"
+    url: "http://10.176.29.2:3001/"
+    tls: ""
+    persist: false
+    proxy: ""
+    insecureHTTPParser: false
+    authType: ""
+    senderr: false
+    headers: []
+    x: 510
+    y: 340
+    wires:
+      - - "c438ebb12990c524"
+
+  - id: "0db9002c28db696c"
+    type: "http response"
+    z: "f6f2187d.f17ca8"
+    name: ""
+    statusCode: "200"
+    headers:
+      status: "track-ok"
+    x: 760
+    y: 400
+    wires: []
+
+  - id: "cd7ba3e198c4ded9"
+    type: "http request"
+    z: "f6f2187d.f17ca8"
+    name: ""
+    method: "GET"
+    ret: "txt"
+    paytoqs: "ignore"
+    url: "http://10.176.29.2:4001/"
+    tls: ""
+    persist: false
+    proxy: ""
+    insecureHTTPParser: false
+    authType: ""
+    senderr: false
+    headers: []
+    x: 510
+    y: 400
+    wires:
+      - - "0db9002c28db696c"
+
+  - id: "42829ff218d3f1d3"
+    type: "http response"
+    z: "f6f2187d.f17ca8"
+    name: ""
+    statusCode: "200"
+    headers:
+      status: "track-ok"
+    x: 760
+    y: 460
+    wires: []
+
+  - id: "0cf7e429553fcedb"
+    type: "http request"
+    z: "f6f2187d.f17ca8"
+    name: ""
+    method: "GET"
+    ret: "txt"
+    paytoqs: "ignore"
+    url: "http://10.176.29.2:1884/"
+    tls: ""
+    persist: false
+    proxy: ""
+    insecureHTTPParser: false
+    authType: ""
+    senderr: false
+    headers: []
+    x: 510
+    y: 460
+    wires:
+      - - "42829ff218d3f1d3"
+
+  - id: "ad8e681877ab3f8f"
+    type: "http response"
+    z: "f6f2187d.f17ca8"
+    name: ""
+    statusCode: "200"
+    headers:
+      status: "analytics-ok"
+    x: 760
+    y: 520
+    wires: []
+
+  - id: "ad18bb0d2ca1fdca"
+    type: "http request"
+    z: "f6f2187d.f17ca8"
+    name: ""
+    method: "GET"
+    ret: "txt"
+    paytoqs: "ignore"
+    url: "http://10.176.29.2:5001/"
+    tls: ""
+    persist: false
+    proxy: ""
+    insecureHTTPParser: false
+    authType: ""
+    senderr: false
+    headers: []
+    x: 510
+    y: 520
+    wires:
+      - - "ad8e681877ab3f8f"
+
+  - id: "120d614a7be10295"
+    type: "function"
+    z: "f6f2187d.f17ca8"
+    name: "function 1"
+    func: |
+      // on message
+      let service = msg.req.params.service;
+
+      switch (service) {
+          case "register":
+              msg.url = "http://registration-service:3000/register";
+              break;
+          case "notify":
+              msg.url = "http://notification-service:3000/notify";
+              break;
+          default:
+              msg.payload = { error: "Unknown service: " + service };
+              msg.statusCode = 404;
+              return msg;
+      }
+
+      msg.payload = msg.req.body;  // forward request body
+      return msg;
+    outputs: 1
+    timeout: 0
+    noerr: 0
+    initialize: ""
+    finalize: ""
+    libs: []
+    x: 320
+    y: 140
+    wires:
+      - - "5bf94fb69bcd8d21"
+        - "cd7ba3e198c4ded9"
+        - "0cf7e429553fcedb"
+        - "ad18bb0d2ca1fdca"
+
+  - id: "da864953fd91ce64"
+    type: "http in"
+    z: "f6f2187d.f17ca8"
+    name: ""
+    url: "/:service"
+    method: "get"
+    upload: false
+    skipBodyParsing: false
+    swaggerDoc: ""
+    x: 130
+    y: 60
+    wires:
+      - - "120d614a7be10295"

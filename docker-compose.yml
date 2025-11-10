@@ -1,0 +1,41 @@
+services:
+  mongo:
+    image: mongo:6
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  registration:
+    build: ./services/registration
+    ports:
+      - "3001:3001"
+    depends_on:
+      - mongo
+
+  tracking:
+    build: ./services/tracking
+    ports:
+      - "4001:4001"
+    depends_on:
+      - mongo
+
+  notification:
+    build: ./services/notification
+    ports:
+      - "1884:1884"
+    depends_on:
+      - mongo
+
+  # Node-RED service (folder is top-level)
+  nodered:
+    image: nodered/node-red:3.1.0
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./nodered/data:/data
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
